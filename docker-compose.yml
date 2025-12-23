@@ -1,0 +1,39 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672" # web ui
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  api:
+    build: .
+    depends_on:
+      - rabbitmq
+      - redis
+    ports:
+      - "8000:8000"
+    volumes:
+      - appdata:/data
+    command: >
+      uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+  consumer:
+    build: .
+    depends_on:
+      - rabbitmq
+    volumes:
+      - appdata:/data
+    command: >
+      python -m app.consumer
+    restart: always
+
+volumes:
+  appdata:
