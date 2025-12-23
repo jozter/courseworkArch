@@ -1,4 +1,4 @@
-# Coursework (Grade 3): Docker + Redis + RabbitMQ + FastAPI
+# Coursework: Docker + Redis + RabbitMQ + FastAPI
 
 ## Run
 ```bash
